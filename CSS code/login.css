@@ -1,0 +1,432 @@
+/* ==============================
+   1. GLOBAL RESET
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==============================
+   2. PAGE BACKGROUND
+============================== */
+
+body {
+    min-height: 100vh;
+    background-color: #E9ECEF;
+    font-family: "Inter", sans-serif;
+    color: #171717;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 32px 16px;
+}
+
+/* ==============================
+   3. PAGE HEADING
+============================== */
+
+header {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 4px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    color: #171717;
+}
+
+header p {
+    font-size: 14px;
+    font-weight: 400;
+    color: #808080;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* ==============================
+   4. MAIN CONTENT
+============================== */
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* ==============================
+   5. AUTHENTICATION SECTION
+============================== */
+
+.auth-card {
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Accessibility heading */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==============================
+   6. INPUT FIELDS
+============================== */
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 18px;
+}
+
+.input-wrapper input {
+    display: block;
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+
+    background-color: #F5F5F5;
+    border: 1px solid #333333;
+    border-radius: 10px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    color: #171717;
+
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #808080;
+}
+
+.input-wrapper input:focus {
+    border-color: #171717;
+    box-shadow: 0 0 0 2px rgba(23, 23, 23, 0.08);
+}
+
+/* ==============================
+   7. PASSWORD EYE ICONS
+============================== */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 50px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: block;
+    width: 22px;
+    height: 22px;
+
+    color: #808080;
+    cursor: pointer;
+
+    z-index: 10;
+    pointer-events: auto;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.password-toggle[hidden] {
+    display: none !important;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #808080;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* ==============================
+   8. FORM OPTIONS
+============================== */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 480px;
+    margin: 4px auto 24px;
+
+    font-size: 12px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #808080;
+    cursor: pointer;
+}
+
+.remember-option input {
+    accent-color: #1C1C1C;
+    cursor: pointer;
+}
+
+.form-options a {
+    color: #171717;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.form-options a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   9. LOGIN BUTTON
+============================== */
+
+.login-button {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    min-height: 50px;
+
+    margin: 0 auto;
+    padding: 14px;
+
+    background-color: #1C1C1C;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+.login-button:hover {
+    background-color: #333333;
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+.login-button:focus-visible {
+    outline: 2px solid #808080;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   10. SIGN-UP TEXT
+============================== */
+
+.signup-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    margin-top: 22px;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+.signup-text span {
+    color: #808080;
+}
+
+.signup-text a {
+    color: #171717;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   11. FULL-WIDTH DIVIDER
+============================== */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: calc(100vw - 32px);
+    margin: 28px 0;
+
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: #808080;
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #D1D1D1;
+}
+
+.divider span {
+    white-space: nowrap;
+}
+
+/* ==============================
+   12. SOCIAL ICONS
+============================== */
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    margin-top: 20px;
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 52px;
+    height: 48px;
+
+    background-color: #F5F5F5;
+    border: 1px solid #D1D1D1;
+    border-radius: 8px;
+
+    color: #171717;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+.social-icon:hover {
+    background-color: #E9ECEF;
+    border-color: #808080;
+}
+
+.social-icon:active {
+    transform: scale(0.96);
+}
+
+.social-icon svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+/* ==============================
+   13. LOGIN FEEDBACK MESSAGE
+============================== */
+
+.login-message {
+    width: 100%;
+    max-width: 480px;
+    margin: 14px auto 0;
+
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    color: #808080;
+}
+
+.login-message:empty {
+    display: none;
+}
+
+/* ==============================
+   14. MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 480px) {
+
+    body {
+        justify-content: flex-start;
+        padding: 24px 16px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    .auth-card {
+        padding: 20px 0;
+        margin: 20px auto;
+    }
+
+    .input-wrapper {
+        max-width: 100%;
+    }
+
+    .form-options {
+        font-size: 12px;
+    }
+
+    .social-buttons {
+        gap: 12px;
+    }
+
+    .social-icon {
+        width: 50px;
+        height: 46px;
+    }
+}
+.password-toggle[hidden] {
+    display: none !important;
+}

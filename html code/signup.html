@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Create an account securely.">
+    <meta name="keywords" content="signup, authentication, account">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Gift John Johnson">
+    <meta name="theme-color" content="#1C1C1C">
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <title>Signup | Authentication Pack</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../CSS code/signup.css">
+</head>
+
+<body>
+
+    <!-- PAGE HEADING -->
+    <header>
+        <h1>Sign Up</h1>
+
+        <p>
+            Create a new account to get started and enjoy
+            seamless access to our features.
+        </p>
+    </header>
+
+    <main>
+
+        <!-- SIGNUP SECTION -->
+        <section
+            class="auth-card"
+            id="signup-page"
+            aria-labelledby="signup-title"
+        >
+
+            <h2 id="signup-title" class="visually-hidden">
+                
+            </h2>
+
+            <!-- FORM STARTS HERE -->
+            <form id="signup-form">
+
+                <!-- FULL NAME -->
+                <div class="name-wrapper">
+                    <input
+                        type="text"
+                        name="name"
+                        id="name"
+                        placeholder="👤 Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <!-- EMAIL -->
+                <div class="email-wrapper">
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="✉️ Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="🔒 Enter your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <!-- SHOW PASSWORD ICON -->
+                    <svg
+                        class="password-toggle eye-off-icon"
+                        data-target="password"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        role="img"
+                        aria-label="Show password"
+                        tabindex="0"
+                    >
+                        <path d="M3 3l18 18"/>
+                        <path d="M10.58 10.59a2 2 0 0 0 2.83 2.83"/>
+                        <path d="M9.88 5.09A10.94 10.94 0 0 1 12 4.9c5 0 8.27 4.11 9.5 7.1a11.8 11.8 0 0 1-3.02 4.11"/>
+                        <path d="M6.61 6.61A12.2 12.2 0 0 0 2.5 12c1.23 2.99 4.5 7.1 9.5 7.1a10.9 10.9 0 0 0 4.18-.83"/>
+                    </svg>
+
+                    <!-- HIDE PASSWORD ICON -->
+                    <svg
+                        class="password-toggle eye-icon"
+                        data-target="password"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        role="img"
+                        aria-label="Hide password"
+                        tabindex="0"
+                        hidden
+                    >
+                        <path d="M2.5 12s3.27-7.1 9.5-7.1 9.5 7.1 9.5 7.1-3.27 7.1-9.5 7.1S2.5 12 2.5 12Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        name="confirm-password"
+                        id="confirm-password"
+                        placeholder="🔒 Confirm your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <!-- SHOW CONFIRM PASSWORD ICON -->
+                    <svg
+                        class="password-toggle eye-off-icon"
+                        data-target="confirm-password"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        role="button"
+                        aria-label="Show confirm password"
+                        tabindex="0"
+                    >
+                        <path d="M3 3l18 18"/>
+                        <path d="M10.58 10.59a2 2 0 0 0 2.83 2.83"/>
+                        <path d="M9.88 5.09A10.94 10.94 0 0 1 12 4.9c5 0 8.27 4.11 9.5 7.1a11.8 11.8 0 0 1-3.02 4.11"/>
+                        <path d="M6.61 6.61A12.2 12.2 0 0 0 2.5 12c1.23 2.99 4.5 7.1 9.5 7.1a10.9 10.9 0 0 0 4.18-.83"/>
+                    </svg>
+
+                    <!-- HIDE CONFIRM PASSWORD ICON -->
+                    <svg
+                        class="password-toggle eye-icon"
+                        data-target="confirm-password"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        role="button"
+                        aria-label="Hide confirm password"
+                        tabindex="0"
+                        hidden
+                    >
+                        <path d="M2.5 12s3.27-7.1 9.5-7.1 9.5 7.1 9.5 7.1-3.27 7.1-9.5 7.1S2.5 12 2.5 12Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" class="submit-button">
+                    Create Account
+                </button>
+
+            </form>
+            <!-- FORM ENDS HERE -->
+
+            <!-- LOGIN LINK -->
+            <div class="signup-text">
+                <span>Already have an account?</span>
+                <a href="index.html">Login here</a>
+            </div>
+
+            <!-- DIVIDER -->
+            <div class="divider">
+                <span>Or continue with</span>
+            </div>
+
+            <!-- SOCIAL LOGIN ICONS -->
+            <div class="social-buttons">
+
+                <!-- X ICON -->
+                <div class="social-icon" aria-label="X">
+                    <svg
+                        class="x-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/>
+                    </svg>
+                </div>
+
+                <!-- GOOGLE ICON -->
+                <div class="social-icon" aria-label="Google">
+                    <svg
+                        class="google-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 48 48"
+                        aria-hidden="true"
+                    >
+                        <path fill="#4285F4" d="M43.6 24.5c0-1.6-.1-3.2-.4-4.7H24v8.9h11a9.4 9.4 0 0 1-4.1 6.2v5.2h6.7c3.9-3.6 6-9 6-15.6Z"/>
+                        <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.2c-1.8 1.2-4 1.9-6.8 1.9-5.2 0-9.6-3.5-11.2-8.2H5.9v5.4A20 20 0 0 0 24 44Z"/>
+                        <path fill="#FBBC05" d="M12.8 27.6a12 12 0 0 1 0-7.2V15H5.9a20 20 0 0 0 0 17.9l6.9-5.3Z"/>
+                        <path fill="#EA4335" d="M24 12.2c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.9 15l6.9 5.4c1.6-4.7 6-8.2 11.2-8.2Z"/>
+                    </svg>
+                </div>
+
+                <!-- APPLE ICON -->
+                <div class="social-icon" aria-label="Apple">
+                    <svg
+                        class="apple-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.2-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.6 1.2-2.7-.1 0-2.3-.9-2.3-3.5ZM14.5 6.5c.6-.8 1-1.9.9-3-1 .1-2.2.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4Z"/>
+                    </svg>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="../JavaScript code/signup.js" defer></script>
+
+</body>
+</html>
