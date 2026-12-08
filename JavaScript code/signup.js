@@ -1,4 +1,7 @@
+
 "use strict";
+
+import { supabase } from "./supabase.js";
 
 // =====================================
 // 1. SIGNUP PAGE ELEMENTS
@@ -10,34 +13,38 @@ const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
 
-// Minimum password length
-const MIN_PASSWORD_LENGTH = 8;
+const submitButton = signupForm.querySelector(
+    'button[type="submit"]'
+);
 
-// Simple email pattern: text, @, text, dot, text
+const MIN_PASSWORD_LENGTH = 8;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Turn off the browser's own popups so our messages show on the page
 signupForm.noValidate = true;
 
-// Create the message area below the form
 const messageBox = document.createElement("p");
 messageBox.className = "login-message";
 messageBox.setAttribute("aria-live", "polite");
+
 signupForm.insertAdjacentElement("afterend", messageBox);
 
 
 // =====================================
-// 2. PASSWORD VISIBILITY (BOTH FIELDS)
+// 2. PASSWORD VISIBILITY
 // =====================================
 
-// Find the crossed-eye and open-eye icons for one input
 function getIconsFor(targetId) {
-    const offIcon = document.querySelector(`.eye-off-icon[data-target="${targetId}"]`);
-    const onIcon = document.querySelector(`.eye-icon[data-target="${targetId}"]`);
+    const offIcon = document.querySelector(
+        `.eye-off-icon[data-target="${targetId}"]`
+    );
+
+    const onIcon = document.querySelector(
+        `.eye-icon[data-target="${targetId}"]`
+    );
+
     return { offIcon, onIcon };
 }
 
-// Starting state for each field: hidden password, crossed-eye visible
 function setStartState(targetId) {
     const input = document.getElementById(targetId);
     const { offIcon, onIcon } = getIconsFor(targetId);
@@ -47,17 +54,14 @@ function setStartState(targetId) {
     onIcon.setAttribute("hidden", "");
 }
 
-// Switch one field between hidden and visible
 function togglePassword(targetId) {
     const input = document.getElementById(targetId);
     const { offIcon, onIcon } = getIconsFor(targetId);
 
-    // true when the password is currently hidden
     const isHidden = input.type === "password";
 
     input.type = isHidden ? "text" : "password";
 
-    // If the password is now showing, hide the crossed-eye and show the open-eye
     offIcon.toggleAttribute("hidden", isHidden);
     onIcon.toggleAttribute("hidden", !isHidden);
 }
@@ -65,18 +69,13 @@ function togglePassword(targetId) {
 setStartState("password");
 setStartState("confirm-password");
 
-// Connect every eye icon to its own input
-const allEyeIcons = document.querySelectorAll(".password-toggle");
+document.querySelectorAll(".password-toggle").forEach(icon => {
 
-allEyeIcons.forEach(function (icon) {
-
-    // Mouse / touch clicks
-    icon.addEventListener("click", function () {
+    icon.addEventListener("click", () => {
         togglePassword(icon.dataset.target);
     });
 
-    // Keyboard (Enter or Space)
-    icon.addEventListener("keydown", function (event) {
+    icon.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             togglePassword(icon.dataset.target);
@@ -90,47 +89,48 @@ allEyeIcons.forEach(function (icon) {
 // 3. FEEDBACK MESSAGES
 // =====================================
 
-function showMessage(text) {
-    messageBox.textContent = text;
+function showMessage(message) {
+    messageBox.textContent = message;
 }
 
 function clearMessage() {
     messageBox.textContent = "";
 }
 
-// Clear the message when the user starts typing again
-nameInput.addEventListener("input", clearMessage);
-emailInput.addEventListener("input", clearMessage);
-passwordInput.addEventListener("input", clearMessage);
-confirmPasswordInput.addEventListener("input", clearMessage);
+[
+    nameInput,
+    emailInput,
+    passwordInput,
+    confirmPasswordInput
+].forEach(input => {
+    input.addEventListener("input", clearMessage);
+});
 
 
 // =====================================
-// 4. VALIDATION HELPERS
+// 4. VALIDATION
 // =====================================
 
 function isValidEmail(email) {
     return EMAIL_PATTERN.test(email);
 }
 
-// Returns a message describing the first password rule that fails, or null if the password is strong enough
 function getPasswordProblem(password) {
 
     if (password.length < MIN_PASSWORD_LENGTH) {
-        return "Your password must be at least " + MIN_PASSWORD_LENGTH + " characters long.";
+        return "Your password must be at least 8 characters long.";
     }
 
     if (!/[A-Z]/.test(password)) {
-        return "Your password must include at least one capital letter (A to Z).";
+        return "Your password must include a capital letter.";
     }
 
     if (!/[0-9]/.test(password)) {
-        return "Your password must include at least one number (0 to 9).";
+        return "Your password must include a number.";
     }
 
-    // Any character that is not a letter, a number or a space
     if (!/[^A-Za-z0-9\s]/.test(password)) {
-        return "Your password must include at least one special character, such as ! @ # $ %.";
+        return "Your password must include a special character.";
     }
 
     return null;
@@ -138,47 +138,46 @@ function getPasswordProblem(password) {
 
 
 // =====================================
-// 5. SIGNUP FORM SUBMISSION
+// 5. SUPABASE REGISTRATION
 // =====================================
 
-signupForm.addEventListener("submit", function (event) {
+signupForm.addEventListener("submit", async event => {
 
-    // Stop the page from refreshing
     event.preventDefault();
 
-    // Remove extra spaces from the text fields
+    if (submitButton.disabled) return;
+
     const fullName = nameInput.value.trim();
     const email = emailInput.value.trim();
     const password = passwordInput.value;
     const confirmPassword = confirmPasswordInput.value;
 
-    // Keep the cleaned values in the inputs
     nameInput.value = fullName;
     emailInput.value = email;
 
     clearMessage();
 
-    // 1. Required fields
-    if (fullName === "" || email === "" || password === "" || confirmPassword === "") {
+    // Required fields
+    if (!fullName || !email || !password || !confirmPassword) {
         showMessage("Please fill in all the fields.");
         return;
     }
 
-    // 2. Name length
+    // Name validation
     if (fullName.length < 2) {
         showMessage("Please enter your full name.");
         nameInput.focus();
         return;
     }
 
-    // 3. Email format
+    // Email validation
     if (!isValidEmail(email)) {
-        showMessage("Please enter a valid email address, for example name@example.com.");
+        showMessage("Please enter a valid email address.");
         emailInput.focus();
         return;
     }
 
-    // 4. Password strength (length, capital letter, number, special character)
+    // Password validation
     const passwordProblem = getPasswordProblem(password);
 
     if (passwordProblem) {
@@ -187,16 +186,65 @@ signupForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // 5. Passwords must match
+    // Confirm password
     if (password !== confirmPassword) {
-        showMessage("The passwords do not match. Please check and try again.");
+        showMessage("The passwords do not match.");
         confirmPasswordInput.focus();
         return;
     }
 
-    // All checks passed. Backend account creation is not connected yet.
-    console.log("Signup details validated for:", email);
+    // Disable button while registering
+    submitButton.disabled = true;
+    submitButton.textContent = "Creating Account...";
 
-    showMessage("Your account details are valid. Backend account creation is not connected yet.");
+    try {
+
+        const { data, error } = await supabase.auth.signUp({
+
+            email: email,
+            password: password,
+
+            options: {
+                data: {
+                    full_name: fullName
+                }
+            }
+
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        if (data.session) {
+
+            showMessage(
+                "Your account has been created successfully!"
+            );
+
+        } else {
+
+            showMessage(
+                "Registration successful! Please check your email to confirm your account."
+            );
+
+        }
+
+        signupForm.reset();
+
+    } catch (error) {
+
+        console.error("Signup error:", error);
+
+        showMessage(
+            error.message || "Registration failed. Please try again."
+        );
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Create Account";
+
+    }
 
 });
